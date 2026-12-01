@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trekit — Less Suffer, More Safar | Pakistan Travel Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       AUTH SCREEN: Login & Sign Up (Shown First)
+       ======================================================== -->
+  <div id="auth-screen" class="auth-wrapper">
+    <div class="auth-backdrop-pattern"></div>
+    
+    <div class="auth-container">
+      <!-- Left side: Brand Card -->
+      <div class="auth-brand-side">
+        <div class="brand-badge">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+          <span class="brand-name">Trekit</span>
+        </div>
+
+        <div class="auth-hero-copy">
+          <span class="auth-tag-pill">Northern Pakistan & Heritage</span>
+          <h1 class="auth-tagline">Less Suffer,<br><span class="highlight-sand">More Safar.</span></h1>
+          <p class="auth-desc">
+            Transport, stays, and local guides—sorted for you.
+          </p>
+        </div>
+
+        <div class="auth-perks">
+          <div class="perk-item">
+            <span class="perk-dot"></span>
+            <span>13 trips across Pakistan</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-dot"></span>
+            <span>Fixed prices, no hidden fees</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-dot"></span>
+            <span>Small groups (max 12 people)</span>
+          </div>
+        </div>
+
+        <!-- Color Palette Swatches -->
+        <div class="palette-indicator" title="Trekit Brand Palette">
+          <span class="palette-swatch swatch-pine" title="Deep Pine #0b322a"></span>
+          <span class="palette-swatch swatch-forest" title="Forest Teal #265d50"></span>
+          <span class="palette-swatch swatch-sky" title="Sky Mist #baccd6"></span>
+          <span class="palette-swatch swatch-camel" title="Warm Camel #c89868"></span>
+          <span class="palette-swatch swatch-sand" title="Sand Cream #dcd5cb"></span>
+        </div>
+      </div>
+
+      <!-- Right side: Login & Sign Up Box -->
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Log In</button>
+            <button type="button" class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+          </div>
+          <p class="auth-tab-subtitle" id="auth-subtitle">Welcome back! Sign in to see your trips.</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="login-email" placeholder="traveler@trekit.pk" required value="traveler@trekit.pk">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <a href="#" class="forgot-link" onclick="alertForgotDemo(event)">Forgot?</a>
+            </div>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="login-password" placeholder="••••••••" required value="safar2026">
+            </div>
+          </div>
+
+          <div class="form-remember">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked>
+              <span>Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-auth-primary">
+            <span>Log In to Trekit</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form" onsubmit="handleSignup(event)">
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" id="signup-name" placeholder="Zainab Tariq" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" id="signup-email" placeholder="name@email.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-phone">Phone number</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" id="signup-phone" placeholder="0300 1234567" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-with-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input type="password" id="signup-password" placeholder="At least 6 characters" required minlength="6">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-auth-primary">
+            <span>Create Account & Start Safar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <!-- Quick Access -->
+        <div class="auth-divider">
+          <span>OR</span>
+        </div>
+
+        <button type="button" class="btn btn-guest-explore" onclick="enterAsGuest()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Explore as Guest (No sign up needed)</span>
+        </button>
+
+        <p class="auth-footer-note">
+          Simple trips. Honest prices. Trusted drivers.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MAIN INTERFACE (Shown after Login / Guest click)
+       ======================================================== -->
+  <div id="main-interface" class="main-wrapper hidden">
+
+    <!-- Top Navigation Bar -->
+    <header class="trekit-header">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a href="#" class="brand-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+            </svg>
+            <div class="brand-text-wrap">
+              <span class="brand-logo-name">Trekit</span>
+              <span class="brand-sub-badge">Less Suffer, More Safar</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="nav-links">
+          <a href="#destinations-section" class="nav-item">Destinations</a>
+          <a href="#elevation-strip" class="nav-item">Altitude Chart</a>
+          <a href="#inclusions-section" class="nav-item">What's Included</a>
+          <a href="#reviews-section" class="nav-item">Reviews</a>
+          <a href="#funzone-section" class="nav-item">Fun Zone 🎮</a>
+        </nav>
+
+        <div class="nav-user-actions">
+          <div class="user-greeting-pill">
+            <span class="status-indicator"></span>
+            <span class="greeting-text" id="header-user-name">Traveler</span>
+          </div>
+
+          <button type="button" class="btn btn-logout-subtle" onclick="handleLogout()" title="Log out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-inner container">
+        
+        <!-- Tagline: "Less Suffer, More Safar." -->
+        <h1 class="hero-headline">
+          Less Suffer.<br>
+          More Safar.
+        </h1>
+
+        <p class="hero-subtext">
+          Transport, hotels, and local guides for northern Pakistan, Lahore, and Karachi.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="hero-search-bar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Where to? Try Hunza or Swat" 
+              autocomplete="off"
+              oninput="handleSearchInput(event)"
+              onkeydown="handleSearchKey(event)"
+            >
+            <button type="button" id="clear-search-btn" class="clear-search-btn hidden" onclick="clearSearch()" title="Clear">×</button>
+          </div>
+          <button type="button" class="btn btn-find-trips" onclick="triggerSearch()">
+            Find trips
+          </button>
+        </div>
+
+        <!-- Real Mountain Elevation Profile Chart -->
+        <div class="hero-elevation-chart" id="elevation-strip">
+          <div class="chart-header-hint">
+            <span class="chart-pulse-dot"></span>
+            <span>Trip heights (Fairy Meadows is highest at 3,300 m). Click any dot to view trip.</span>
+          </div>
+
+          <div class="svg-container">
+            <svg class="elevation-svg" viewBox="0 0 1000 245" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#c89868" />
+                  <stop offset="45%" stop-color="#dfa467" />
+                  <stop offset="60%" stop-color="#c89868" />
+                  <stop offset="100%" stop-color="#dfa467" />
+                </linearGradient>
+                <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#c89868" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#c89868" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Mountain Slope Fill:
+                   Hunza: (280, 115) -> 2,400 m
+                   Valley dip: (390, 175)
+                   Fairy Meadows: (520, 38) -> 3,300 m (Highest Mountain Peak!)
+                   Valley dip: (660, 160)
+                   Skardu: (790, 128) -> 2,225 - 2,500 m
+              -->
+              <polygon 
+                points="40,215 150,205 280,115 390,175 520,38 660,160 790,128 900,185 960,215 960,230 40,230" 
+                fill="url(#areaGrad)"
+              ></polygon>
+
+              <!-- Mountain Contour Ridge Line -->
+              <polyline 
+                points="40,215 150,205 280,115 390,175 520,38 660,160 790,128 900,185 960,215" 
+                fill="none" 
+                stroke="url(#lineGrad)" 
+                stroke-width="3.2" 
+                stroke-linecap="round" 
+                stroke-linejoin="round"
+              />
+
+              <!-- Peak 1: Hunza 2,400 m (Karimabad) -->
+              <g class="chart-node" onclick="openDestinationById('hunza')" tabindex="0" role="button" aria-label="Hunza 2,400 m">
+                <circle cx="280" cy="115" r="9" class="node-pulse"></circle>
+                <circle cx="280" cy="115" r="5" class="node-dot"></circle>
+                <text x="280" y="93" class="node-label">Hunza 2,400 m</text>
+              </g>
+
+              <!-- Peak 2: Fairy Meadows 3,300 m (Tallest Peak by altitude) -->
+              <g class="chart-node" onclick="openDestinationById('fairy-meadows')" tabindex="0" role="button" aria-label="Fairy Meadows 3,300 m">
+                <circle cx="520" cy="38" r="11" class="node-pulse node-pulse-tallest"></circle>
+                <circle cx="520" cy="38" r="6" class="node-dot node-dot-tallest"></circle>
+                <text x="520" y="18" class="node-label node-label-tallest">Fairy Meadows 3,300 m (Highest)</text>
+              </g>
+
+              <!-- Peak 3: Skardu 2,225 – 2,500 m (Valley floor) -->
+              <g class="chart-node" onclick="openDestinationById('skardu')" tabindex="0" role="button" aria-label="Skardu 2,225 to 2,500 m">
+                <circle cx="790" cy="128" r="9" class="node-pulse"></circle>
+                <circle cx="790" cy="128" r="5" class="node-dot"></circle>
+                <text x="790" y="106" class="node-label">Skardu 2,225–2,500 m</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Where do you want to go? Section -->
+    <section class="destinations-section" id="destinations-section">
+      <div class="container">
+        
+        <div class="section-title-wrap">
+          <h2 class="section-heading">Where do you want to go?</h2>
+          <span class="active-count" id="active-results-count">13 destinations</span>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="filter-pills-bar" role="tablist">
+          <button type="button" class="pill-btn active" data-category="all" onclick="filterCategory('all', this)">All</button>
+          <button type="button" class="pill-btn" data-category="Valleys" onclick="filterCategory('Valleys', this)">Valleys</button>
+          <button type="button" class="pill-btn" data-category="Mountains" onclick="filterCategory('Mountains', this)">Mountains</button>
+          <button type="button" class="pill-btn" data-category="Lakes" onclick="filterCategory('Lakes', this)">Lakes</button>
+          <button type="button" class="pill-btn" data-category="Hill stations" onclick="filterCategory('Hill stations', this)">Hill stations</button>
+          <button type="button" class="pill-btn" data-category="Historical" onclick="filterCategory('Historical', this)">Historical</button>
+        </div>
+
+        <!-- Destination Cards Grid (Colors strictly from the palette) -->
+        <div class="destinations-grid" id="destinations-grid">
+          <!-- Dynamically populated by app.js using strictly the 5 palette colors -->
+        </div>
+
+        <!-- No Results Fallback -->
+        <div id="no-results" class="no-results-box hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="m8 11 6 0"/></svg>
+          <h3>No trips found</h3>
+          <p>We could not find anything matching that word. Try searching "Hunza" or "Swat".</p>
+          <button type="button" class="btn btn-find-trips" onclick="resetFilters()">Show All Trips</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- What every Trekit trip includes Section -->
+    <section class="inclusions-section" id="inclusions-section">
+      <div class="container">
+        <div class="inclusions-header">
+          <h2 class="inclusions-heading">What every trip includes</h2>
+          <p class="inclusions-sub">Click any card for details.</p>
+        </div>
+
+        <div class="inclusions-grid">
+          
+          <!-- Fixed Prices -->
+          <div class="inclusion-card" onclick="openInclusionDetails('fixed-prices')" tabindex="0" role="button">
+            <div class="inclusion-bar bar-gold"></div>
+            <div class="inclusion-content">
+              <div class="inclusion-title-row">
+                <h3 class="inclusion-title">Fixed prices</h3>
+                <span class="card-detail-hint">Details →</span>
+              </div>
+              <p class="inclusion-desc">
+                Covers transport, hotel, and breakfast. No hidden extras.
+              </p>
+            </div>
+          </div>
+
+          <!-- Local Guides -->
+          <div class="inclusion-card" onclick="openInclusionDetails('local-guides')" tabindex="0" role="button">
+            <div class="inclusion-bar bar-gold"></div>
+            <div class="inclusion-content">
+              <div class="inclusion-title-row">
+                <h3 class="inclusion-title">Local guides</h3>
+                <span class="card-detail-hint">Details →</span>
+              </div>
+              <p class="inclusion-desc">
+                Local guides who know the roads, weather, and best spots.
+              </p>
+            </div>
+          </div>
+
+          <!-- Small Groups -->
+          <div class="inclusion-card" onclick="openInclusionDetails('small-groups')" tabindex="0" role="button">
+            <div class="inclusion-bar bar-gold"></div>
+            <div class="inclusion-content">
+              <div class="inclusion-title-row">
+                <h3 class="inclusion-title">Small groups</h3>
+                <span class="card-detail-hint">Details →</span>
+              </div>
+              <p class="inclusion-desc">
+                Max 12 people per trip. More comfort and time for stops.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Traveler Reviews & Post a Review Section -->
+    <section class="stories-section" id="reviews-section">
+      <div class="container">
+        
+        <!-- Reviews Title Bar -->
+        <div class="section-title-wrap reviews-title-wrap">
+          <div class="reviews-header-left">
+            <h2 class="section-heading">Traveler Reviews</h2>
+            <span class="active-count" id="reviews-count">3 reviews</span>
+          </div>
+
+          <a href="#post-review-card" class="btn btn-write-review" onclick="focusReviewForm(event)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Post a Review</span>
+          </a>
+        </div>
+
+        <!-- Rating Summary Bar -->
+        <div class="reviews-summary-bar">
+          <div class="rating-overview">
+            <span class="rating-big-score" id="reviews-avg-score">5.0</span>
+            <div class="rating-stars-group">
+              <div class="stars-gold-row" id="reviews-summary-stars">★★★★★</div>
+              <span class="rating-based-on" id="reviews-based-on">Based on 3 traveler stories</span>
+            </div>
+          </div>
+          <div class="review-guarantee-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Real reviews from Trekit travelers</span>
+          </div>
+        </div>
+
+        <!-- Stories Grid (Populated dynamically) -->
+        <div class="stories-grid" id="stories-grid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Section: Post a Review Form Card -->
+        <div class="post-review-card" id="post-review-card">
+          <div class="post-review-header">
+            <div class="post-review-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span>Traveler Review</span>
+            </div>
+            <h3 class="post-review-title">Post a Review</h3>
+            <p class="post-review-desc">
+              Traveled with us? Tell others about your trip, driver, and stay.
+            </p>
+          </div>
+
+          <form id="post-review-form" class="post-review-form" onsubmit="handleReviewSubmit(event)">
+            
+            <!-- Interactive Star Rating -->
+            <div class="review-rating-block">
+              <label class="review-field-label">How was your safar?</label>
+              <div class="star-rating-selector" id="star-rating-selector">
+                <div class="star-picker" role="radiogroup" aria-label="Choose rating from 1 to 5 stars">
+                  <button type="button" class="star-btn active" data-rating="1" onclick="setReviewRating(1)" onmouseenter="previewRating(1)" onmouseleave="resetStarPreview()" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn active" data-rating="2" onclick="setReviewRating(2)" onmouseenter="previewRating(2)" onmouseleave="resetStarPreview()" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="3" onclick="setReviewRating(3)" onmouseenter="previewRating(3)" onmouseleave="resetStarPreview()" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="4" onclick="setReviewRating(4)" onmouseenter="previewRating(4)" onmouseleave="resetStarPreview()" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn active" data-rating="5" onclick="setReviewRating(5)" onmouseenter="previewRating(5)" onmouseleave="resetStarPreview()" aria-label="5 stars">★</button>
+                </div>
+                <span class="rating-feedback-text" id="rating-feedback-text">5 / 5 — Excellent safar!</span>
+                <input type="hidden" id="review-rating-value" value="5">
+              </div>
+            </div>
+
+            <!-- Inputs Grid: Name, City, Destination -->
+            <div class="review-inputs-grid">
+              
+              <div class="form-group">
+                <label for="review-author-name">Your Full Name</label>
+                <div class="input-with-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <input type="text" id="review-author-name" placeholder="e.g. Zainab Tariq" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="review-author-city">Your City</label>
+                <div class="input-with-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input type="text" id="review-author-city" placeholder="e.g. Lahore, Islamabad, Karachi" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="review-destination-select">Trip / Destination Taken</label>
+                <div class="input-with-icon input-with-select">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <select id="review-destination-select" required>
+                    <option value="" disabled selected>Select your trip</option>
+                  </select>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Review Text -->
+            <div class="form-group">
+              <label for="review-text-message">Your Safar Experience</label>
+              <textarea 
+                id="review-text-message" 
+                rows="4" 
+                placeholder="How was your local guide and driver? Did you enjoy the hotel, food, and views? Be as honest and detailed as you like." 
+                required
+                minlength="10"
+                oninput="handleReviewTextInput(event)"
+              ></textarea>
+              <div class="review-char-hint">
+                <span id="review-char-count">Minimum 10 characters</span>
+              </div>
+            </div>
+
+            <!-- Submit Row -->
+            <div class="review-actions-row">
+              <button type="submit" class="btn btn-post-review">
+                <span>Post Review</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <p class="review-helper-note">
+                Your review appears on the page immediately.
+              </p>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Fun Zone Section -->
+    <section id="funzone-section" class="funzone-section">
+      <div class="container">
+        <div class="funzone-header">
+          <div class="funzone-header-text">
+            <span class="funzone-label-pill">⚡ Fun Zone</span>
+            <h2 class="funzone-heading">Trekit Fun Zone</h2>
+            <p class="funzone-subtitle">Quick trip games, mystery trips, and our 100% cashback hike race.</p>
+          </div>
+          <button type="button" class="easter-egg-summit" id="easter-egg-summit" onclick="foundEasterEgg()" title="A quiet peak...">🏔️</button>
+        </div>
+
+        <div class="funzone-cards-grid">
+          <!-- Card 1: Quiz -->
+          <div class="funzone-card">
+            <div class="funzone-card-visual">
+              <span class="funzone-card-emoji">🧭</span>
+              <div class="funzone-card-glow"></div>
+            </div>
+            <div class="funzone-card-body">
+              <div class="funzone-card-tags">
+                <span class="funzone-tag">6 Quick Questions</span>
+                <span class="funzone-tag">Vibe Match</span>
+              </div>
+              <h3 class="funzone-card-title">Find My Trip Quiz</h3>
+              <p class="funzone-card-desc">Answer 6 short questions to match the best trip for your time and budget.</p>
+              <button type="button" class="funzone-card-cta" onclick="openQuizModal()">
+                Take Quiz →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 2: The Hike Mystery Trails (Paid with 100% Cashback) -->
+          <div class="funzone-card funzone-card-featured">
+            <div class="funzone-card-visual">
+              <span class="funzone-card-emoji">🧗‍♂️</span>
+              <div class="funzone-card-glow funzone-glow-gold"></div>
+            </div>
+            <div class="funzone-card-body">
+              <div class="funzone-card-tags">
+                <span class="funzone-tag">Trail Race</span>
+                <span class="funzone-tag funzone-tag-prize">🏆 1st Group: 100% Cashback</span>
+              </div>
+              <h3 class="funzone-card-title">The Hike: Mystery Trails</h3>
+              <p class="funzone-card-desc">Pick a mountain trail and solve 5 hidden clues. First group to finish wins 100% cashback!</p>
+              <button type="button" class="funzone-card-cta funzone-cta-gold" onclick="openHuntModal()">
+                Pick a Trail →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 3: Mystery Destination Trip -->
+          <div class="funzone-card">
+            <div class="funzone-card-visual">
+              <span class="funzone-card-emoji">🎁</span>
+              <div class="funzone-card-glow"></div>
+            </div>
+            <div class="funzone-card-body">
+              <div class="funzone-card-tags">
+                <span class="funzone-tag">Mystery Trip</span>
+                <span class="funzone-tag">Surprise</span>
+              </div>
+              <h3 class="funzone-card-title">Surprise Safar</h3>
+              <p class="funzone-card-desc">Pick your budget and dates. We reveal your trip 24 hours before you leave!</p>
+              <button type="button" class="funzone-card-cta" onclick="openMysteryModal()">
+                Book Mystery Trip →
+              </button>
+            </div>
+          </div>
+
+          <!-- Card 4: Spin the Wheel -->
+          <div class="funzone-card">
+            <div class="funzone-card-visual">
+              <span class="funzone-card-emoji">🎡</span>
+              <div class="funzone-card-glow funzone-glow-gold"></div>
+            </div>
+            <div class="funzone-card-body">
+              <div class="funzone-card-tags">
+                <span class="funzone-tag">Quick Pick</span>
+                <span class="funzone-tag">PKR 500 Off</span>
+              </div>
+              <h3 class="funzone-card-title">Can't Decide? Spin the Wheel</h3>
+              <p class="funzone-card-desc">Spin the wheel to pick your trip and unlock a PKR 500 promo code.</p>
+              <button type="button" class="funzone-card-cta funzone-cta-gold" onclick="openSpinModal()">
+                Spin the Wheel →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="trekit-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="brand-link">
+              <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              <span class="brand-logo-name">Trekit</span>
+            </div>
+            <p class="footer-tagline-motto">"Less Suffer, More Safar."</p>
+            <p class="footer-bio">
+              Easy trips across northern Pakistan, Azad Kashmir, Lahore, and Karachi.
+            </p>
+          </div>
+
+          <div class="footer-links-col">
+            <h4>Popular Trips</h4>
+            <ul>
+              <li><a href="#" onclick="openDestinationById('hunza'); return false;">Hunza Valley (6 Days)</a></li>
+              <li><a href="#" onclick="openDestinationById('fairy-meadows'); return false;">Fairy Meadows (4 Days)</a></li>
+              <li><a href="#" onclick="openDestinationById('skardu'); return false;">Skardu &amp; Shangrila (7 Days)</a></li>
+              <li><a href="#" onclick="openDestinationById('swat'); return false;">Swat and Kalam (4 Days)</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#destinations-section">All Destinations</a></li>
+              <li><a href="#inclusions-section">What's Included</a></li>
+              <li><a href="#reviews-section">Traveler Reviews</a></li>
+              <li><a href="#post-review-card" onclick="focusReviewForm(event)">Post a Review</a></li>
+              <li><a href="#funzone-section">Fun Zone 🎮</a></li>
+              <li><a href="#" onclick="openInclusionDetails('fixed-prices'); return false;">Fixed Prices</a></li>
+              <li><a href="#" onclick="openInclusionDetails('local-guides'); return false;">Local Guides</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links-col">
+            <h4>Our Offices</h4>
+            <p class="footer-contact-item">📍 F-8 Markaz, Islamabad</p>
+            <p class="footer-contact-item">📍 Johar Town, Lahore</p>
+            <p class="footer-contact-item">📍 Bahria Town, Karachi</p>
+            <p class="footer-contact-item">📞 +92 (51) 892-8735</p>
+            <p class="footer-contact-item">✉️ safar@trekit.pk · 9 AM – 9 PM</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 Trekit Travels (Pvt.) Ltd. Registered with Department of Tourist Services, Pakistan.</p>
+          <div class="footer-palette-showcase">
+            <span class="color-dot" style="background:#0b322a" title="Deep Pine"></span>
+            <span class="color-dot" style="background:#265d50" title="Forest Teal"></span>
+            <span class="color-dot" style="background:#baccd6" title="Sky Mist"></span>
+            <span class="color-dot" style="background:#c89868" title="Warm Camel"></span>
+            <span class="color-dot" style="background:#dcd5cb" title="Sand Cream"></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================
+       MODAL 1: DESTINATION & PLAN DETAILS MODAL
+       ======================================================== -->
+  <div id="destination-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'destination-modal')">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeDestinationModal()" aria-label="Close dialog">×</button>
+      
+      <!-- Modal Header Banner -->
+      <div class="modal-hero-banner" id="modal-banner">
+        <div class="modal-banner-badges">
+          <span class="modal-altitude-chip" id="modal-altitude">2,400 m Approx. altitude</span>
+          <span class="modal-category-chip" id="modal-category">Valleys</span>
+        </div>
+        <h2 class="modal-title" id="modal-title">Hunza Valley</h2>
+        <p class="modal-location" id="modal-location">Gilgit-Baltistan · 6 days</p>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body-scroll">
+        
+        <!-- Stats Row -->
+        <div class="modal-stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Price per person</span>
+            <strong class="stat-value" id="modal-price">PKR 65,000</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Trip Length</span>
+            <strong class="stat-value" id="modal-duration">6 Days</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Walking Level</span>
+            <strong class="stat-value" id="modal-grade">Easy to Moderate</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Group Limit</span>
+            <strong class="stat-value">Max 12 People</strong>
+          </div>
+        </div>
+
+        <!-- Section: Overview -->
+        <div class="modal-section">
+          <h3 class="modal-sec-heading">About this trip</h3>
+          <p class="modal-sec-text" id="modal-overview">
+            Simple, well-paced trip with safe transport, comfortable rooms, and friendly guides.
+          </p>
+        </div>
+
+        <!-- Section: Day-by-Day Itinerary -->
+        <div class="modal-section">
+          <h3 class="modal-sec-heading">Plan for each day</h3>
+          <div class="itinerary-timeline" id="modal-itinerary">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+
+        <!-- Section: Highlights -->
+        <div class="modal-section">
+          <h3 class="modal-sec-heading">Main places you will see</h3>
+          <ul class="highlights-list" id="modal-highlights">
+            <!-- Injected via JavaScript -->
+          </ul>
+        </div>
+
+        <!-- Section: Inclusions & Altitude Tips -->
+        <div class="modal-dual-box">
+          <div class="box-half box-green">
+            <h4>Included in the price:</h4>
+            <ul id="modal-inclusions-list">
+              <li>Air-conditioned van or 4x4 jeep</li>
+              <li>Hotel stay for all nights</li>
+              <li>Daily breakfast and welcome dinner</li>
+              <li>Local guide and experienced driver</li>
+              <li>All toll taxes and entrance tickets</li>
+            </ul>
+          </div>
+          <div class="box-half box-sand">
+            <h4>Altitude advice:</h4>
+            <p id="modal-altitude-advisory">
+              Drink water often and keep warm clothes handy. We carry basic first aid and take time to adjust to heights.
+            </p>
+          </div>
+        </div>
+
+        <!-- Destination Review Prompt -->
+        <div class="modal-review-prompt">
+          <div class="modal-review-prompt-text">
+            <strong>Visited this place?</strong>
+            <span>Share how the trip went.</span>
+          </div>
+          <button type="button" class="btn-dest-write-review" onclick="writeReviewForCurrentDestination()">
+            <span>Write a review →</span>
+          </button>
+        </div>
+
+        <!-- Live Booking Price Box -->
+        <div class="modal-booking-box">
+          <div class="booking-box-header">
+            <h3>Book your seats</h3>
+            <span class="tag-live-calc">Fixed price</span>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+            <div class="booking-inputs-row">
+              <div class="booking-field">
+                <label for="book-date">Start date</label>
+                <input type="date" id="book-date" required>
+              </div>
+
+              <div class="booking-field">
+                <label for="book-travelers">Travelers</label>
+                <div class="counter-input">
+                  <button type="button" class="btn-counter" onclick="changeTravelerCount(-1)">−</button>
+                  <span id="traveler-count-display">1</span>
+                  <button type="button" class="btn-counter" onclick="changeTravelerCount(1)">+</button>
+                </div>
+              </div>
+
+              <div class="booking-field">
+                <label for="book-pickup">Pickup office</label>
+                <select id="book-pickup" onchange="updateBookingTotal()">
+                  <option value="Islamabad">Islamabad — F-8 Office (Free)</option>
+                  <option value="Lahore">Lahore — Johar Town (+PKR 2,000)</option>
+                  <option value="Karachi">Karachi — Bahria Town (+PKR 3,000)</option>
+                  <option value="Local Airport">Direct at Airport (Gilgit / Skardu)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="booking-summary-row">
+              <div class="total-price-wrap">
+                <span class="total-label">Total to pay:</span>
+                <span class="total-amount" id="booking-total-display">PKR 65,000</span>
+                <span class="total-sub">(Covers hotel, car, and breakfast)</span>
+              </div>
+
+              <button type="submit" class="btn btn-confirm-book">
+                <span>Proceed to Secure Checkout</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: INCLUSION DETAILS MODAL
+       ======================================================== -->
+  <div id="inclusion-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'inclusion-modal')">
+    <div class="modal-card modal-card-sm">
+      <button type="button" class="modal-close-btn" onclick="closeInclusionModal()" aria-label="Close dialog">×</button>
+      
+      <div class="inclusion-modal-header">
+        <span class="auth-tag-pill">Trekit Promise</span>
+        <h2 id="inc-modal-title">Fixed prices</h2>
+      </div>
+
+      <div class="modal-body-scroll">
+        <p class="inc-modal-body" id="inc-modal-body">
+          Details go here.
+        </p>
+
+        <div class="inc-guarantee-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <strong>Our Promise to You</strong>
+            <p>If our crew asks for any extra unlisted charges on the road, we pay you back.</p>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-auth-primary" style="margin-top: 1.5rem; width: 100%;" onclick="closeInclusionModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 3: BOOKING CONFIRMATION TICKET
+       ======================================================== -->
+  <div id="ticket-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'ticket-modal')">
+    <div class="modal-card modal-ticket-card">
+      <button type="button" class="modal-close-btn" onclick="closeTicketModal()" aria-label="Close">×</button>
+      
+      <div class="ticket-header">
+        <div class="ticket-badge-pill">Booking Confirmed</div>
+        <h2>Your Safar Pass is Ready!</h2>
+        <p class="ticket-ref">Booking ID: <strong id="ticket-ref-code">#TRK-89412</strong></p>
+      </div>
+
+      <div class="ticket-body">
+        <div class="ticket-row">
+          <span>Destination</span>
+          <strong id="ticket-dest-name">Hunza Valley</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Traveler</span>
+          <strong id="ticket-user-name">Traveler</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Start Date</span>
+          <strong id="ticket-departure-date">2026-06-15</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Number of People</span>
+          <strong id="ticket-party-size">2 Travelers</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Pickup Location</span>
+          <strong id="ticket-pickup-loc">Islamabad</strong>
+        </div>
+        <div class="ticket-row ticket-highlight-row">
+          <span>Total Paid</span>
+          <strong id="ticket-total-cost">PKR 38,500</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Payment Method</span>
+          <strong id="ticket-payment-method">Debit Card (Visa ending in 4242)</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Payment Status</span>
+          <strong id="ticket-payment-status" style="color: var(--c-forest); font-weight: 800;">PAID &amp; VERIFIED ✓</strong>
+        </div>
+        <div class="ticket-row">
+          <span>Transaction Ref</span>
+          <code id="ticket-tx-id" style="font-size: 0.82rem; color: var(--c-text-muted);">TXN-84910248</code>
+        </div>
+
+        <div class="ticket-memo">
+          <p>We will WhatsApp you 2 days before the trip with the driver's contact, car number, and morning weather update.</p>
+        </div>
+
+        <div class="ticket-actions">
+          <button type="button" class="btn btn-find-trips" onclick="window.print()">
+            Print / Save
+          </button>
+          <button type="button" class="btn btn-auth-primary" onclick="closeTicketModal()">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 4: FIND MY TRIP QUIZ MODAL
+       ======================================================== -->
+  <div id="quiz-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'quiz-modal')">
+    <div class="modal-card quiz-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeQuizModal()" aria-label="Close quiz">×</button>
+      
+      <div id="quiz-step-view">
+        <div class="quiz-header" id="quiz-header">
+          <span class="quiz-step-pill" id="quiz-step-pill">Question 1 of 6</span>
+          <h3 class="quiz-question" id="quiz-question">What's your ideal safar vibe?</h3>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 16.6%;"></div>
+          </div>
+        </div>
+        
+        <div class="quiz-options-wrap" id="quiz-options-wrap">
+          <!-- Rendered dynamically via JavaScript -->
+        </div>
+      </div>
+
+      <div class="quiz-result hidden" id="quiz-result">
+        <span class="quiz-result-emoji" id="quiz-result-emoji">🏔️</span>
+        <span class="quiz-result-personality" id="quiz-result-personality">The Mountain Explorer</span>
+        <h3 class="quiz-result-destination" id="quiz-result-destination">Hunza Valley</h3>
+        <p class="quiz-result-details" id="quiz-result-details">Your perfect trip matches high altitude serenity and majestic landscapes.</p>
+        
+        <div class="quiz-result-stats" id="quiz-result-stats">
+          <div class="stat-box">
+            <div class="stat-value" id="quiz-stat-price">PKR 38,500</div>
+            <div class="stat-label">Estimated Price</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="quiz-stat-duration">6 Days</div>
+            <div class="stat-label">Duration</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="quiz-stat-grade">Moderate</div>
+            <div class="stat-label">Difficulty</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-quiz-book" id="btn-quiz-book" onclick="bookQuizDestination()">
+          Book This Match →
+        </button>
+        <div>
+          <button type="button" class="btn-quiz-retry" onclick="resetQuiz()">
+            ↺ Retake Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 5: THE HIKE MYSTERY TRAILS & CASHBACK CHALLENGE
+       ======================================================== -->
+  <div id="hunt-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'hunt-modal')">
+    <div class="modal-card hunt-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeHuntModal()" aria-label="Close dialog">×</button>
+      
+      <div class="hunt-header">
+        <div class="hunt-title-row">
+          <h3 class="hunt-main-title">The Hike: Mystery Trails</h3>
+          <span class="hunt-stage-pill">🏆 1st Group: 100% Cashback</span>
+        </div>
+        <p class="hunt-intro-text">Book a guided hike and find 5 hidden clues on the trail. Only the first group to finish wins 100% cashback!</p>
+      </div>
+
+      <div class="hunt-modal-body-scroll">
+        <!-- 1. Trail Selector -->
+        <div class="hunt-section">
+          <h4 class="hunt-sec-title">1. Pick Your Trail</h4>
+          <p class="hunt-sec-sub">Choose where you want to race:</p>
+          
+          <div class="hunt-trails-grid" id="hunt-trails-grid">
+            <!-- Trail 1 -->
+            <div class="hunt-trail-card selected" onclick="selectHuntTrail('mushkpuri')" id="trail-card-mushkpuri">
+              <div class="trail-card-top">
+                <span class="trail-badge">Galyat · 2,800 m</span>
+                <strong class="trail-price">PKR 8,500</strong>
+              </div>
+              <h5 class="trail-name">Miran Jani &amp; Mushkpuri Ridge</h5>
+              <p class="trail-desc">1-day guided pine forest trek with green meadow views.</p>
+              <div class="trail-meta">
+                <span>⏱️ 1 Day</span>
+                <span>⭐ Easy-Moderate</span>
+                <span>🌲 Pine Forest</span>
+              </div>
+            </div>
+
+            <!-- Trail 2 -->
+            <div class="hunt-trail-card" onclick="selectHuntTrail('passu')" id="trail-card-passu">
+              <div class="trail-card-top">
+                <span class="trail-badge">Hunza · 2,600 m</span>
+                <strong class="trail-price">PKR 15,000</strong>
+              </div>
+              <h5 class="trail-name">Passu Glacier &amp; Suspension Bridges</h5>
+              <p class="trail-desc">2-day trek across hanging bridges beside the Passu glacier.</p>
+              <div class="trail-meta">
+                <span>⏱️ 2 Days</span>
+                <span>⭐ Moderate</span>
+                <span>🏔️ Glacier</span>
+              </div>
+            </div>
+
+            <!-- Trail 3 -->
+            <div class="hunt-trail-card" onclick="selectHuntTrail('fairymeadows')" id="trail-card-fairymeadows">
+              <div class="trail-card-top">
+                <span class="trail-badge">Diamer · 3,300 m</span>
+                <strong class="trail-price">PKR 24,000</strong>
+              </div>
+              <h5 class="trail-name">Fairy Meadows to Nanga Parbat Base</h5>
+              <p class="trail-desc">3-day trek facing Nanga Parbat (8,126 m) and the Raikot glacier.</p>
+              <div class="trail-meta">
+                <span>⏱️ 3 Days</span>
+                <span>⭐ Adventurous</span>
+                <span>❄️ 8,000m Peak</span>
+              </div>
+            </div>
+
+            <!-- Trail 4 -->
+            <div class="hunt-trail-card" onclick="selectHuntTrail('siripaye')" id="trail-card-siripaye">
+              <div class="trail-card-top">
+                <span class="trail-badge">Kaghan · 3,000 m</span>
+                <strong class="trail-price">PKR 11,500</strong>
+              </div>
+              <h5 class="trail-name">Siri Paye Ridge &amp; Makra Pass</h5>
+              <p class="trail-desc">2-day hike across flower meadows high above Kaghan valley.</p>
+              <div class="trail-meta">
+                <span>⏱️ 2 Days</span>
+                <span>⭐ Moderate</span>
+                <span>🌾 High Plateau</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. What the Easter Eggs Are (Real World Physical Clues) -->
+        <div class="hunt-section">
+          <h4 class="hunt-sec-title">2. How the Clues Work</h4>
+          <p class="hunt-sec-sub">Find these 5 real clues hidden along the trail:</p>
+          
+          <div class="easter-eggs-showcase">
+            <div class="easter-egg-item">
+              <div class="easter-egg-icon">🌲</div>
+              <div class="easter-egg-info">
+                <h6>Tree Carvings</h6>
+                <p>Symbols and coordinates carved on marked trail trees.</p>
+              </div>
+            </div>
+
+            <div class="easter-egg-item">
+              <div class="easter-egg-icon">📱</div>
+              <div class="easter-egg-info">
+                <h6>Hidden QR Codes</h6>
+                <p>Scan QR tags behind trail rocks for your next hint.</p>
+              </div>
+            </div>
+
+            <div class="easter-egg-item">
+              <div class="easter-egg-icon">☕</div>
+              <div class="easter-egg-info">
+                <h6>Free Chai Chits</h6>
+                <p>Chits under stone piles—trade them for free hot chai at the top!</p>
+              </div>
+            </div>
+
+            <div class="easter-egg-item">
+              <div class="easter-egg-icon">🧭</div>
+              <div class="easter-egg-info">
+                <h6>Direction Envelopes</h6>
+                <p>Short compass clues that point you to the next spot.</p>
+              </div>
+            </div>
+
+            <div class="easter-egg-item">
+              <div class="easter-egg-icon">🎒</div>
+              <div class="easter-egg-info">
+                <h6>Summit Guide Stamp</h6>
+                <p>Show all 4 clues to our guide at the top to finish!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. The 100% Full Cashback Guarantee -->
+        <div class="cashback-banner-box">
+          <div class="cashback-badge">🏆 Winner Rule</div>
+          <h4 class="cashback-title">FIRST GROUP WINS 100% CASHBACK!</h4>
+          <p class="cashback-text">
+            <strong>Only the first group</strong> to find all 5 clues and reach our top guide wins a <strong>full 100% refund</strong>. All other finishers win a Trekit medal.
+          </p>
+        </div>
+
+        <!-- 4. Booking Form -->
+        <div class="hunt-section">
+          <h4 class="hunt-sec-title">3. Book Your Trail</h4>
+          <form class="hunt-booking-form" onsubmit="handleHuntBookingSubmit(event)">
+            <div class="hunt-form-row">
+              <div class="form-group">
+                <label for="hunt-book-name">Full Name</label>
+                <input type="text" id="hunt-book-name" placeholder="e.g. Ali Ahmed" required>
+              </div>
+              <div class="form-group">
+                <label for="hunt-book-phone">WhatsApp Number</label>
+                <input type="tel" id="hunt-book-phone" placeholder="e.g. 0300-1234567" required>
+              </div>
+            </div>
+            <div class="hunt-form-row">
+              <div class="form-group">
+                <label for="hunt-book-hikers">Hikers</label>
+                <input type="number" id="hunt-book-hikers" min="1" max="10" value="1" onchange="updateHuntBookingTotal()" oninput="updateHuntBookingTotal()" required>
+              </div>
+              <div class="form-group">
+                <label for="hunt-book-date">Date</label>
+                <input type="date" id="hunt-book-date" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="hunt-book-pickup">Pickup Office</label>
+              <select id="hunt-book-pickup" onchange="updateHuntBookingTotal()">
+                <option value="Islamabad">Islamabad — F-8 Office (Free)</option>
+                <option value="Lahore">Lahore — Johar Town (+PKR 2,000 / person)</option>
+                <option value="Karachi">Karachi — Bahria Town (+PKR 3,000 / person)</option>
+              </select>
+            </div>
+
+            <div class="hunt-checkout-summary">
+              <div>
+                <span class="hunt-summary-label">Selected Quest:</span>
+                <strong id="hunt-selected-trail-title">Miran Jani &amp; Mushkpuri Ridge</strong>
+              </div>
+              <div class="hunt-price-total">
+                <span class="hunt-summary-label">Total to Pay:</span>
+                <strong id="hunt-summary-total-price">PKR 8,500</strong>
+                <small class="cashback-note">(Eligible for 100% Cashback if 1st to finish)</small>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-claim-prize">
+              Proceed to Checkout &amp; Join Race 🚀
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 6: SURPRISE SAFAR (MYSTERY DESTINATION TRIP)
+       ======================================================== -->
+  <div id="mystery-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'mystery-modal')">
+    <div class="modal-card mystery-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeMysteryModal()" aria-label="Close dialog">×</button>
+      
+      <div class="mystery-header">
+        <span class="mystery-tag-pill">🎲 Mystery Trip</span>
+        <h3 class="mystery-main-title">Surprise Safar</h3>
+        <p class="mystery-intro-text">Pick your budget and dates. We arrange everything and reveal the place 24 hours before you leave!</p>
+      </div>
+
+      <div class="mystery-body-scroll">
+        <!-- Budget Tiers -->
+        <h4 class="hunt-sec-title">1. Pick Your Plan</h4>
+        <div class="mystery-tiers-grid">
+          <div class="mystery-tier-card selected" onclick="selectMysteryTier('budget')" id="tier-card-budget">
+            <span class="tier-badge">Budget Trip</span>
+            <div class="tier-price">PKR 14,000 <small>/ person</small></div>
+            <p class="tier-desc">2–3 days in green hills or heritage cities.</p>
+            <ul class="tier-perks">
+              <li>✓ Hotel &amp; breakfast</li>
+              <li>✓ Shared van</li>
+              <li>✓ 1 packing hint</li>
+            </ul>
+          </div>
+
+          <div class="mystery-tier-card" onclick="selectMysteryTier('classic')" id="tier-card-classic">
+            <span class="tier-badge tier-badge-gold">Classic Trip ⭐</span>
+            <div class="tier-price">PKR 24,000 <small>/ person</small></div>
+            <p class="tier-desc">4 days in green valleys and mountain lakes.</p>
+            <ul class="tier-perks">
+              <li>✓ Valley-view rooms</li>
+              <li>✓ Van &amp; local guide</li>
+              <li>✓ 2 clue hints</li>
+            </ul>
+          </div>
+
+          <div class="mystery-tier-card" onclick="selectMysteryTier('expedition')" id="tier-card-expedition">
+            <span class="tier-badge">Grand Trip</span>
+            <div class="tier-price">PKR 38,000 <small>/ person</small></div>
+            <p class="tier-desc">5–6 days in high mountains and snowy lakes.</p>
+            <ul class="tier-perks">
+              <li>✓ Top cottages</li>
+              <li>✓ 4x4 Jeep rides</li>
+              <li>✓ WhatsApp countdown</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- How It Works Timeline -->
+        <h4 class="hunt-sec-title" style="margin-top: 1.5rem;">2. How It Works</h4>
+        <div class="mystery-timeline">
+          <div class="mystery-time-step">
+            <div class="time-bullet">1</div>
+            <div>
+              <strong>Today: Pick Dates</strong>
+              <p>Choose your plan and lock your seats.</p>
+            </div>
+          </div>
+          <div class="mystery-time-step">
+            <div class="time-bullet">2</div>
+            <div>
+              <strong>48 Hours Before: Packing Hint</strong>
+              <p>We message you weather tips so you pack right.</p>
+            </div>
+          </div>
+          <div class="mystery-time-step">
+            <div class="time-bullet">3</div>
+            <div>
+              <strong>24 Hours Before: The Reveal!</strong>
+              <p>Get your secret destination and driver details on WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <h4 class="hunt-sec-title" style="margin-top: 1.5rem;">3. Book Your Mystery Trip</h4>
+        <form class="hunt-booking-form" onsubmit="handleMysteryBookingSubmit(event)">
+          <div class="hunt-form-row">
+            <div class="form-group">
+              <label for="mystery-book-name">Your Name</label>
+              <input type="text" id="mystery-book-name" placeholder="e.g. Fatima Khan" required>
+            </div>
+            <div class="form-group">
+              <label for="mystery-book-phone">WhatsApp Number</label>
+              <input type="tel" id="mystery-book-phone" placeholder="e.g. 0321-9876543" required>
+            </div>
+          </div>
+          <div class="hunt-form-row">
+            <div class="form-group">
+              <label for="mystery-book-travelers">Travelers</label>
+              <input type="number" id="mystery-book-travelers" min="1" max="12" value="1" onchange="updateMysteryBookingTotal()" oninput="updateMysteryBookingTotal()" required>
+            </div>
+            <div class="form-group">
+              <label for="mystery-book-date">Departure Date</label>
+              <input type="date" id="mystery-book-date" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mystery-book-pickup">Pickup Office</label>
+            <select id="mystery-book-pickup" onchange="updateMysteryBookingTotal()">
+              <option value="Islamabad">Islamabad — F-8 Office (Free)</option>
+              <option value="Lahore">Lahore — Johar Town (+PKR 2,000 / person)</option>
+              <option value="Karachi">Karachi — Bahria Town (+PKR 3,000 / person)</option>
+            </select>
+          </div>
+
+          <div class="hunt-checkout-summary">
+            <div>
+              <span class="hunt-summary-label">Chosen Vibe:</span>
+              <strong id="mystery-summary-tier-title">Budget Wanderer (PKR 14,000 / person)</strong>
+            </div>
+            <div class="hunt-price-total">
+              <span class="hunt-summary-label">Total:</span>
+              <strong id="mystery-summary-total-price">PKR 14,000</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-claim-prize" style="background: var(--c-forest); color: var(--c-white);">
+            Lock In My Surprise Safar 🎁
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 7: CAN'T DECIDE? SPIN THE WHEEL
+       ======================================================== -->
+  <div id="spin-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'spin-modal')">
+    <div class="modal-card spin-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeSpinModal()" aria-label="Close dialog">×</button>
+      
+      <div class="spin-header">
+        <span class="spin-pill">🎡 Spin the Wheel</span>
+        <h3 class="spin-main-title">Can't Decide? Spin the Wheel!</h3>
+        <p class="spin-intro-text">Tap spin to pick your next trip and unlock PKR 500 off!</p>
+      </div>
+
+      <div class="spin-body">
+        <div class="wheel-stage-container">
+          <div class="wheel-pointer">▼</div>
+          <canvas id="wheel-canvas" width="360" height="360"></canvas>
+          <button type="button" class="wheel-spin-btn" id="btn-spin-wheel" onclick="spinTheWheel()">
+            SPIN!
+          </button>
+        </div>
+
+        <div class="spin-result-box hidden" id="spin-result-box">
+          <div class="spin-text-popup-banner" id="spin-text-popup-banner">
+            🎯 THE WHEEL STOPPED ON: <span id="spin-winner-popup-name">Hunza Valley</span>!
+          </div>
+          <div class="spin-winner-card">
+            <div class="spin-winner-img" id="spin-winner-img"></div>
+            <div class="spin-winner-info">
+              <span class="spin-winner-badge" id="spin-winner-badge">Fate Selected For You</span>
+              <h4 class="spin-winner-name" id="spin-winner-name">Hunza Valley</h4>
+              <p class="spin-winner-desc" id="spin-winner-desc">PKR 38,500 · 6 Days · Easy to Moderate</p>
+              <div class="spin-promo-pill">🎁 Promo unlocked: Use code <strong>SPIN500</strong> for PKR 500 off at checkout!</div>
+            </div>
+          </div>
+          <div class="spin-actions-row">
+            <button type="button" class="btn-spin-secondary" onclick="viewSpinDetails()">
+              View Trip Details 🏔️
+            </button>
+            <button type="button" class="btn-quiz-book" id="btn-spin-book" onclick="bookSpinWinner()">
+              Proceed to Checkout 💳 →
+            </button>
+            <button type="button" class="btn-quiz-retry" onclick="spinAgain()">
+              ↺ Spin Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 8: TREKIT SECURE CHECKOUT & PAYMENT METHOD
+       ======================================================== -->
+  <div id="checkout-modal" class="modal-overlay hidden" onclick="handleModalBackdropClick(event, 'checkout-modal')">
+    <div class="modal-card checkout-modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeCheckoutModal()" aria-label="Close checkout">×</button>
+      
+      <div class="checkout-header">
+        <div class="checkout-step-row">
+          <div class="checkout-step-pill">Secure Checkout · Step 2 of 2</div>
+          <button type="button" class="btn-checkout-back" id="btn-checkout-back" onclick="goBackFromCheckout()">← Back to Details</button>
+        </div>
+        <h2 class="checkout-main-title">Complete Your Booking 🔒</h2>
+        <p class="checkout-sub">Pick a payment method below to get your boarding pass.</p>
+      </div>
+
+      <div class="checkout-body-scroll">
+        <!-- 1. Order Summary -->
+        <div class="checkout-order-summary">
+          <div class="checkout-summary-header">
+            <h4>Order &amp; Safar Summary</h4>
+            <span class="checkout-trip-type-badge" id="checkout-badge">Standard Safar</span>
+          </div>
+
+          <div class="checkout-summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Trip:</span>
+              <strong id="checkout-summary-title">Hunza Valley (6 Days)</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Departure Date:</span>
+              <strong id="checkout-summary-date">2026-06-15</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Travelers:</span>
+              <strong id="checkout-summary-travelers">1 Person</strong>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Pickup:</span>
+              <strong id="checkout-summary-pickup">Islamabad</strong>
+            </div>
+          </div>
+
+          <!-- Promo Code Bar -->
+          <div class="checkout-promo-row">
+            <input type="text" id="checkout-promo-input" placeholder="Promo code (e.g. SPIN500)" style="text-transform: uppercase;">
+            <button type="button" class="btn-apply-promo" onclick="applyPromoCode()">Apply Code</button>
+          </div>
+          <div class="promo-feedback-text hidden" id="promo-feedback-text"></div>
+
+          <!-- Total Calculation -->
+          <div class="checkout-total-row">
+            <div>
+              <span class="total-label">Payable Amount:</span>
+              <small class="total-tax-note">(Covers transport, hotel stays &amp; breakfast)</small>
+            </div>
+            <div class="checkout-amount-wrap">
+              <span class="checkout-discount-strikethrough hidden" id="checkout-discount-display"></span>
+              <strong class="checkout-final-amount" id="checkout-final-amount">PKR 38,500</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Payment Method Selector Tabs -->
+        <div class="checkout-section">
+          <h4 class="checkout-sec-title">Select Payment Method</h4>
+          <div class="payment-tabs-grid">
+            <button type="button" class="payment-tab-btn active" id="tab-payment-card" onclick="switchPaymentMethod('card')">
+              <span class="payment-tab-icon">💳</span>
+              <span class="payment-tab-label">Debit / Credit Card</span>
+              <small class="payment-tab-sub">Visa, Mastercard, PayPak</small>
+            </button>
+            <button type="button" class="payment-tab-btn" id="tab-payment-bank" onclick="switchPaymentMethod('bank')">
+              <span class="payment-tab-icon">🏛️</span>
+              <span class="payment-tab-label">Online Bank Transfer</span>
+              <small class="payment-tab-sub">1Link / IBFT / Raast</small>
+            </button>
+            <button type="button" class="payment-tab-btn" id="tab-payment-wallet" onclick="switchPaymentMethod('wallet')">
+              <span class="payment-tab-icon">📱</span>
+              <span class="payment-tab-label">Mobile Wallet</span>
+              <small class="payment-tab-sub">JazzCash / EasyPaisa / Sadapay</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Payment Method Details Forms -->
+        <form id="checkout-payment-form" onsubmit="processPaymentSubmit(event)">
+          <!-- Option A: Card -->
+          <div class="payment-details-view" id="view-payment-card">
+            <div class="form-group">
+              <label for="card-holder-name">Cardholder Name</label>
+              <input type="text" id="card-holder-name" placeholder="As printed on card" value="Ali Ahmed">
+            </div>
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <div class="input-card-wrap">
+                <input type="text" id="card-number" placeholder="4242 •••• •••• 4242" maxlength="19" oninput="formatCardNumber(this)" value="4242 8910 2048 5192">
+                <span class="card-brand-icon">💳</span>
+              </div>
+            </div>
+            <div class="hunt-form-row">
+              <div class="form-group">
+                <label for="card-expiry">Expiry Date</label>
+                <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="5" oninput="formatCardExpiry(this)" value="08/28">
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">Security Code (CVV)</label>
+                <input type="password" id="card-cvv" placeholder="•••" maxlength="4" value="842">
+              </div>
+            </div>
+          </div>
+
+          <!-- Option B: Bank Transfer -->
+          <div class="payment-details-view hidden" id="view-payment-bank">
+            <div class="bank-instruction-box">
+              <div class="bank-box-title">
+                <span>Official Trekit Corporate Account:</span>
+                <span class="bank-verified-tag">✓ Verified 1Link IBFT</span>
+              </div>
+              <div class="bank-details-list">
+                <div class="bank-row"><span>Bank:</span><strong>Meezan Bank Ltd</strong></div>
+                <div class="bank-row"><span>Account Title:</span><strong>Trekit Travels (Pvt.) Ltd.</strong></div>
+                <div class="bank-row"><span>Account Number:</span><strong>0100-0102345678</strong></div>
+                <div class="bank-row"><span>IBAN:</span><code>PK64MEZN0001000123456789</code></div>
+              </div>
+              <button type="button" class="btn-copy-iban" onclick="copyIbanToClipboard()">
+                📋 Copy IBAN &amp; Details
+              </button>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label for="bank-sender-bank">Your Sending Bank</label>
+              <select id="bank-sender-bank">
+                <option value="Meezan Bank">Meezan Bank</option>
+                <option value="Habib Bank Limited (HBL)">Habib Bank Limited (HBL)</option>
+                <option value="Bank Alfalah">Bank Alfalah</option>
+                <option value="Standard Chartered">Standard Chartered</option>
+                <option value="MCB Bank">MCB Bank</option>
+                <option value="United Bank Limited (UBL)">United Bank Limited (UBL)</option>
+                <option value="Faysal Bank">Faysal Bank</option>
+                <option value="Nayapay / Sadapay">Nayapay / Sadapay</option>
+              </select>
+            </div>
+
+            <div class="hunt-form-row">
+              <div class="form-group">
+                <label for="bank-sender-name">Sender Account Title</label>
+                <input type="text" id="bank-sender-name" placeholder="Name on your bank account" value="Ali Ahmed">
+              </div>
+              <div class="form-group">
+                <label for="bank-ref-number">Transaction Reference / RRN</label>
+                <input type="text" id="bank-ref-number" placeholder="6 to 12 digit IBFT number" value="IBFT-948102">
+              </div>
+            </div>
+          </div>
+
+          <!-- Option C: Mobile Wallet -->
+          <div class="payment-details-view hidden" id="view-payment-wallet">
+            <div class="form-group">
+              <label for="wallet-provider">Select Wallet Provider</label>
+              <select id="wallet-provider">
+                <option value="JazzCash">JazzCash (Mobilink Microfinance)</option>
+                <option value="EasyPaisa">EasyPaisa (Telenor Bank)</option>
+                <option value="Raast ID">Raast P2M Direct</option>
+                <option value="Sadapay">Sadapay</option>
+                <option value="Nayapay">Nayapay</option>
+              </select>
+            </div>
+            <div class="hunt-form-row">
+              <div class="form-group">
+                <label for="wallet-account-num">Registered Mobile Number</label>
+                <input type="tel" id="wallet-account-num" placeholder="0300-1234567" value="0300-8491024">
+              </div>
+              <div class="form-group">
+                <label for="wallet-cnic">Account CNIC (Last 6 digits)</label>
+                <input type="text" id="wallet-cnic" placeholder="123456" maxlength="6" value="482019">
+              </div>
+            </div>
+            <p class="wallet-notice-text">A payment verification prompt will be sent to your mobile wallet app upon confirmation.</p>
+          </div>
+
+          <!-- Contact Email / Phone for digital ticket -->
+          <div class="checkout-contact-wrap">
+            <div class="form-group">
+              <label for="checkout-contact-email">Email Address for Digital Pass &amp; Updates</label>
+              <input type="email" id="checkout-contact-email" placeholder="traveler@example.com" value="traveler@trekit.pk" required>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-checkout-submit" id="btn-checkout-submit">
+            <span id="btn-checkout-text">Pay &amp; Confirm Booking (PKR 38,500) 🔒</span>
+          </button>
+        </form>
+
+        <div class="checkout-trust-badges">
+          <span>🔒 256-Bit SSL Encryption</span>
+          <span>⚡ Instant Boarding Pass</span>
+          <span>✓ 100% Verified Stays</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast-container hidden">
+    <div class="toast-icon">✓</div>
+    <div class="toast-message" id="toast-message">Notification</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
